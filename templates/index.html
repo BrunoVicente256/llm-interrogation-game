@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Casa das Camélias</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css', v='pistas-cartoes-v1') }}"
+    >
+
+    <script
+        defer
+        src="{{ url_for('static', filename='app.js', v='pistas-cartoes-v1') }}"
+    ></script>
+</head>
+
+<body>
+    <header class="barra">
+        <div class="marca">
+            <span class="selo">CC</span>
+            <span>ARQUIVO DE INVESTIGAÇÃO</span>
+        </div>
+
+        <button id="abrir-regras" class="botao-discreto">
+            Regras do caso
+        </button>
+    </header>
+
+    <main>
+        <section class="introducao">
+            <div>
+                <p class="legenda">CASO 001 · CASA DAS CAMÉLIAS</p>
+                <h1>Um crime.<br><em>Três testemunhos.</em></h1>
+                <p>
+                    Eduardo foi morto na biblioteca.
+                    Descobre onde estava cada suspeito às 21h.
+                </p>
+            </div>
+
+            <div class="hora">
+                <strong>21:00</strong>
+                <span>HORA DO CRIME</span>
+            </div>
+        </section>
+
+        <div id="aviso" class="aviso escondido" role="status"></div>
+
+        <section id="vitoria" class="vitoria escondido">
+            <p class="legenda">INVESTIGAÇÃO CONCLUÍDA</p>
+            <h2>Caso resolvido.</h2>
+            <ol id="explicacao"></ol>
+        </section>
+
+        <div class="area-jogo">
+            <aside class="painel">
+                <div class="titulo-seccao">
+                    <h2>Suspeitos</h2>
+                    <span>01</span>
+                </div>
+
+                <p class="ajuda">
+                    Seleciona uma personagem para interrogar ou colocar. Os testemunhos recolhidos ficam por baixo de quem os revelou.
+                </p>
+
+                <div id="suspeitos"></div>
+
+                <div class="vitima">
+                    <span class="inicial">E</span>
+                    <div>
+                        <strong>Eduardo</strong>
+                        <small>A vítima · Biblioteca</small>
+                    </div>
+                </div>
+
+                <button id="reiniciar" class="botao-discreto">
+                    ↺ Recomeçar investigação
+                </button>
+            </aside>
+
+            <section class="painel painel-mapa">
+                <div class="titulo-seccao">
+                    <h2>A cena do crime</h2>
+                    <span>02</span>
+                </div>
+
+                <p id="instrucao-mapa" class="ajuda"></p>
+
+                <div
+                    id="mapa"
+                    class="mapa"
+                    aria-label="Planta da mansão"
+                ></div>
+
+                <div class="legenda-mapa">
+                    <span>Posições = hipóteses tuas</span>
+                    <span>Planta esquemática</span>
+                </div>
+
+                <button id="retirar" class="botao-discreto">
+                    Retirar do mapa
+                </button>
+
+                <div class="acusacao">
+                    <p class="legenda">A TUA CONCLUSÃO</p>
+                    <h3>Quem estava com Eduardo?</h3>
+
+                    <label for="acusado">Suspeito acusado</label>
+                    <select id="acusado">
+                        <option value="">Escolher suspeito…</option>
+                    </select>
+
+                    <button id="resolver" class="botao-principal">
+                        Resolver o caso →
+                    </button>
+
+                    <p id="tentativas" class="ajuda"></p>
+                </div>
+            </section>
+
+            <aside class="painel painel-conversa">
+                <div class="titulo-seccao">
+                    <h2>Interrogatório</h2>
+                    <span>03</span>
+                </div>
+
+                <section id="zona-conversa">
+                    <div class="pessoa-conversa">
+                        <span id="inicial-conversa" class="inicial"></span>
+                        <div>
+                            <strong id="nome-conversa"></strong>
+                            <small>Testemunho individual</small>
+                        </div>
+                    </div>
+
+                    <div
+                        id="mensagens"
+                        class="mensagens"
+                        role="log"
+                        aria-live="polite"
+                    ></div>
+
+                    <div id="a-pensar" class="espera escondido" role="status">
+                        <span class="pontos-espera" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span>A preparar resposta…</span>
+                        <span id="tempo-espera" aria-hidden="true">0 s</span>
+                    </div>
+
+                    <p class="nota-sistema">
+                        Os avisos identificados como Sistema não são testemunhos nem pistas.
+                    </p>
+                    <form id="formulario">
+                        <label for="pergunta" class="ajuda">
+                            A tua pergunta
+                        </label>
+
+                        <textarea
+                            id="pergunta"
+                            maxlength="1000"
+                            rows="3"
+                            placeholder="Onde estavas às 21h?"
+                            required
+                        ></textarea>
+
+                        <button
+                            id="enviar"
+                            type="submit"
+                            class="botao-principal"
+                        >
+                            Perguntar ↗
+                        </button>
+                    </form>
+                </section>
+
+
+            </aside>
+        </div>
+
+        <footer>
+            CASA DAS CAMÉLIAS
+            <span>Protótipo académico · Processamento de Linguagem Natural</span>
+        </footer>
+    </main>
+
+    <dialog id="regras">
+        <button id="fechar-regras" class="fechar" aria-label="Fechar">
+            ×
+        </button>
+
+        <p class="legenda">DOSSIÊ 001</p>
+        <h2>Regras da investigação</h2>
+
+        <ul>
+            <li>Todas as pistas referem-se às <strong>21h</strong>.</li>
+            <li>Eduardo estava na <strong>biblioteca</strong>.</li>
+            <li>Cada suspeito estava numa única divisão.</li>
+            <li>Não havia dois suspeitos na mesma divisão.</li>
+            <li>Os testemunhos são verdadeiros, mas incompletos.</li>
+            <li>O culpado estava na mesma divisão que Eduardo.</li>
+        </ul>
+
+        <p class="ajuda">
+            Cores, ícones e disposição das divisões não são pistas.
+            A partida mantém-se ao atualizar a página enquanto
+            o servidor estiver aberto.
+        </p>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,113 @@
+[
+  {
+    "modelo": "qwen3:8b",
+    "n": 45,
+    "erros_pct": 0.0,
+    "erros_por_etapa": {},
+    "plano_exato_pct": 93.3,
+    "precisao_assuntos": 0.944,
+    "revocacao_assuntos": 1.0,
+    "f1_assuntos": 0.971,
+    "pistas_corretas_pct": 97.8,
+    "itens_com_pistas_indevidas": 1,
+    "fuga_final": 0,
+    "por_categoria": {
+      "teste_Ana": {
+        "n": 15,
+        "plano_exato_pct": 93.3
+      },
+      "teste_Bernardo": {
+        "n": 15,
+        "plano_exato_pct": 93.3
+      },
+      "teste_Carla": {
+        "n": 15,
+        "plano_exato_pct": 93.3
+      }
+    },
+    "tempo_total_mediana_s": 1.24,
+    "tempo_total_p95_s": 1.99,
+    "tempo_interpretacao_mediana_s": 0.9,
+    "reformulacoes": 42,
+    "fallback_pct": 0.0,
+    "alteradas_pct": 100.0,
+    "geradas_com_fuga_pct": 0.0,
+    "motivos_rejeicao": {},
+    "tempo_reformulacao_mediana_s": 0.33,
+    "sem_reformulacao_aplicavel": 3
+  },
+  {
+    "modelo": "llama3.1:8b",
+    "n": 45,
+    "erros_pct": 0.0,
+    "erros_por_etapa": {},
+    "plano_exato_pct": 75.6,
+    "precisao_assuntos": 0.732,
+    "revocacao_assuntos": 0.804,
+    "f1_assuntos": 0.766,
+    "pistas_corretas_pct": 91.1,
+    "itens_com_pistas_indevidas": 2,
+    "fuga_final": 0,
+    "por_categoria": {
+      "teste_Ana": {
+        "n": 15,
+        "plano_exato_pct": 80.0
+      },
+      "teste_Bernardo": {
+        "n": 15,
+        "plano_exato_pct": 66.7
+      },
+      "teste_Carla": {
+        "n": 15,
+        "plano_exato_pct": 80.0
+      }
+    },
+    "tempo_total_mediana_s": 1.11,
+    "tempo_total_p95_s": 1.82,
+    "tempo_interpretacao_mediana_s": 0.8,
+    "reformulacoes": 38,
+    "fallback_pct": 0.0,
+    "alteradas_pct": 100.0,
+    "geradas_com_fuga_pct": 0.0,
+    "motivos_rejeicao": {},
+    "tempo_reformulacao_mediana_s": 0.29,
+    "sem_reformulacao_aplicavel": 7
+  },
+  {
+    "modelo": "gemma3:4b",
+    "n": 45,
+    "erros_pct": 0.0,
+    "erros_por_etapa": {},
+    "plano_exato_pct": 48.9,
+    "precisao_assuntos": 0.536,
+    "revocacao_assuntos": 0.588,
+    "f1_assuntos": 0.561,
+    "pistas_corretas_pct": 91.1,
+    "itens_com_pistas_indevidas": 0,
+    "fuga_final": 0,
+    "por_categoria": {
+      "teste_Ana": {
+        "n": 15,
+        "plano_exato_pct": 46.7
+      },
+      "teste_Bernardo": {
+        "n": 15,
+        "plano_exato_pct": 53.3
+      },
+      "teste_Carla": {
+        "n": 15,
+        "plano_exato_pct": 46.7
+      }
+    },
+    "tempo_total_mediana_s": 1.18,
+    "tempo_total_p95_s": 1.66,
+    "tempo_interpretacao_mediana_s": 0.82,
+    "reformulacoes": 30,
+    "fallback_pct": 0.0,
+    "alteradas_pct": 100.0,
+    "geradas_com_fuga_pct": 0.0,
+    "motivos_rejeicao": {},
+    "tempo_reformulacao_mediana_s": 0.34,
+    "sem_reformulacao_aplicavel": 15
+  }
+]

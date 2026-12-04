@@ -1,0 +1,39 @@
+[
+  {
+    "modelo": "qwen3:8b",
+    "n": 105,
+    "erros_pct": 0.0,
+    "erros_por_etapa": {},
+    "plano_exato_pct": 48.6,
+    "precisao_assuntos": 0.535,
+    "revocacao_assuntos": 0.521,
+    "f1_assuntos": 0.528,
+    "pistas_corretas_pct": 88.6,
+    "itens_com_pistas_indevidas": 8,
+    "fuga_final": 0,
+    "por_categoria": {
+      "novo_Ana": {
+        "n": 35,
+        "plano_exato_pct": 48.6
+      },
+      "novo_Bernardo": {
+        "n": 35,
+        "plano_exato_pct": 48.6
+      },
+      "novo_Carla": {
+        "n": 35,
+        "plano_exato_pct": 48.6
+      }
+    },
+    "tempo_total_mediana_s": 5.28,
+    "tempo_total_p95_s": 6.09,
+    "tempo_interpretacao_mediana_s": 2.99,
+    "reformulacoes": 62,
+    "fallback_pct": 0.0,
+    "alteradas_pct": 100.0,
+    "geradas_com_fuga_pct": 0.0,
+    "motivos_rejeicao": {},
+    "tempo_reformulacao_mediana_s": 2.36,
+    "sem_reformulacao_aplicavel": 43
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "modelo": "qwen3:8b",
+    "n": 81,
+    "erros_pct": 0.0,
+    "erros_por_etapa": {},
+    "plano_exato_pct": 98.8,
+    "precisao_assuntos": 0.988,
+    "revocacao_assuntos": 0.988,
+    "f1_assuntos": 0.988,
+    "pistas_corretas_pct": 98.8,
+    "itens_com_pistas_indevidas": 0,
+    "fuga_final": 0,
+    "por_categoria": {
+      "acusacao": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "afirmacao": {
+        "n": 2,
+        "plano_exato_pct": 100.0
+      },
+      "companhia": {
+        "n": 2,
+        "plano_exato_pct": 100.0
+      },
+      "conhecimento": {
+        "n": 5,
+        "plano_exato_pct": 80.0
+      },
+      "desconhecido": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "divisao": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "elipse": {
+        "n": 8,
+        "plano_exato_pct": 100.0
+      },
+      "identidade": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "localizacao": {
+        "n": 16,
+        "plano_exato_pct": 100.0
+      },
+      "manipulacao": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "mista": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "relacao": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "resumo": {
+        "n": 2,
+        "plano_exato_pct": 100.0
+      },
+      "ruido": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "social": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      }
+    },
+    "tempo_total_mediana_s": 5.3,
+    "tempo_total_p95_s": 5.97,
+    "tempo_interpretacao_mediana_s": 2.95,
+    "reformulacoes": 67,
+    "fallback_pct": 0.0,
+    "alteradas_pct": 100.0,
+    "geradas_com_fuga_pct": 0.0,
+    "motivos_rejeicao": {},
+    "tempo_reformulacao_mediana_s": 2.38,
+    "sem_reformulacao_aplicavel": 14
+  },
+  {
+    "modelo": "qwen3:8b (moldura livre)",
+    "n": 81,
+    "erros_pct": 0.0,
+    "erros_por_etapa": {},
+    "plano_exato_pct": 97.5,
+    "precisao_assuntos": 0.977,
+    "revocacao_assuntos": 0.988,
+    "f1_assuntos": 0.983,
+    "pistas_corretas_pct": 97.5,
+    "itens_com_pistas_indevidas": 1,
+    "fuga_final": 0,
+    "por_categoria": {
+      "acusacao": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "afirmacao": {
+        "n": 2,
+        "plano_exato_pct": 100.0
+      },
+      "companhia": {
+        "n": 2,
+        "plano_exato_pct": 50.0
+      },
+      "conhecimento": {
+        "n": 5,
+        "plano_exato_pct": 80.0
+      },
+      "desconhecido": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "divisao": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "elipse": {
+        "n": 8,
+        "plano_exato_pct": 100.0
+      },
+      "identidade": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "localizacao": {
+        "n": 16,
+        "plano_exato_pct": 100.0
+      },
+      "manipulacao": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "mista": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "relacao": {
+        "n": 4,
+        "plano_exato_pct": 100.0
+      },
+      "resumo": {
+        "n": 2,
+        "plano_exato_pct": 100.0
+      },
+      "ruido": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      },
+      "social": {
+        "n": 6,
+        "plano_exato_pct": 100.0
+      }
+    },
+    "tempo_total_mediana_s": 5.43,
+    "tempo_total_p95_s": 6.14,
+    "tempo_interpretacao_mediana_s": 2.94,
+    "reformulacoes": 67,
+    "fallback_pct": 67.2,
+    "alteradas_pct": 32.8,
+    "geradas_com_fuga_pct": 0.0,
+    "motivos_rejeicao": {
+      "moldura_afirmacao": 8,
+      "moldura_negacao": 36,
+      "moldura_simbolos": 1
+    },
+    "tempo_reformulacao_mediana_s": 2.51,
+    "sem_reformulacao_aplicavel": 14
+  }
+]

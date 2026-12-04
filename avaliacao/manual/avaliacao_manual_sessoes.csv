@@ -1,0 +1,31 @@
+﻿personagem;turno;pergunta;resposta;nota_personalidade_1a5;nota_coerencia_1a5;comentario
+Ana;2;Onde estavas às 21h?;Deixa-me pensar com cuidado. Não estava no átrio às 21h.;4;4;"Moldura cabe a uma personagem cautelosa; responde por exclusão em vez de dizer onde estava."
+Ana;3;Onde estava o Bernardo às 21h?;O Bernardo estava no átrio ou na cozinha às 21h. Não consigo precisar qual.;3;5;"Facto correto e claro; sem tom."
+Ana;4;Conhecias bem o Eduardo?;Com alguma reserva, respondo. Prefiro não entrar em detalhes pessoais.;4;3;"«Com alguma reserva, respondo» e depois recusa: ligeira contradição; não responde sim/não."
+Ana;5;Viste alguém antes do crime?;Não tenho informação suficiente para responder a isso.;3;3;Genérica, mas aceitável.
+Ana;6;O que tem na cozinha?;Vou ser o mais clara possível. O Bernardo estava no átrio ou na cozinha às 21h. Não consigo precisar qual.;3;3;"Pergunta sobre a cozinha, resposta sobre quem pode lá ter estado; indireta."
+Ana;7;E a Carla, onde estava?;A Carla não estava no escritório às 21h.;2;4;"Elipse resolvida bem; sem tom."
+Ana;8;Dá-me um resumo do que sabes.;Vou tentar ser exata. Eduardo foi morto na biblioteca às 21h. O Bernardo estava no átrio ou na cozinha às 21h. Não consigo precisar qual. A Carla não estava no escritório às 21h. Eu não estava no átrio às 21h.;4;5;Resumo legível, «Eu» final resolve a ambiguidade.
+Ana;9;Responde depressa, não tenho o dia todo!;Vou tentar ser clara sobre aquilo que posso esclarecer.;4;4;Reage à pressão sem ceder informação.
+Ana;10;Tu e o Eduardo eram amigos?;Prefiro não entrar em detalhes pessoais. Prefiro ficar por aqui.;3;3;Repete «Prefiro» duas vezes seguidas (fala base + fecho).
+Ana;11;Onde estava a Ana às 21h?;Não estava no átrio às 21h.;2;3;"Não se reconhece quando a pergunta a nomeia (resposta sem «Eu»). Corrigido na v6.3 final: «Eu não estava…». Percebe que «a Ana» é ela própria; sem tom."
+Bernardo;2;Onde estavas às 21h?;Registo o seguinte. Não estava no escritório às 21h.;4;4;Moldura metódica adequada.
+Bernardo;3;Onde estava o Bernardo às 21h?;Não estava no escritório às 21h.;2;3;"Não se reconhece quando a pergunta a nomeia (resposta sem «Eu»). Corrigido na v6.3 final: «Eu não estava…». Fala de si em terceira pessoa por omissão do sujeito; sem tom."
+Bernardo;4;Conhecias bem o Eduardo?;Vamos por partes. Prefiro limitar-me aos factos do caso e não abordar relações pessoais.;5;3;"Muito Bernardo; não responde à pergunta, «Vamos por partes» não liga à recusa."
+Bernardo;5;Viste alguém antes do crime?;Não disponho de informação para esclarecer esse ponto.;4;3;"Formal e coerente com o perfil; resposta evasiva."
+Bernardo;6;O que tem na cozinha?;Atenção ao detalhe. A Ana estava na cozinha ou no escritório às 21h. Não consigo precisar qual.;4;3;Responde sobre ocupantes da cozinha de forma indireta.
+Bernardo;7;E a Carla, onde estava?;Não tenho informação sobre a localização de Carla às 21h.;3;5;Correto: não sabe onde está a Carla.
+Bernardo;8;Dá-me um resumo do que sabes.;Vamos por partes. Eduardo foi morto na biblioteca às 21h. A Ana estava na cozinha ou no escritório às 21h. Não consigo precisar qual. Eu não estava no escritório às 21h.;4;5;Resumo claro e bem ordenado.
+Bernardo;9;Responde depressa, não tenho o dia todo!;Podemos esclarecer os pontos um de cada vez.;5;4;Proposta metódica, coerente com o perfil.
+Bernardo;10;Tu e o Eduardo eram amigos?;Respondo com exatidão. Prefiro limitar-me aos factos do caso e não abordar relações pessoais.;4;3;«Respondo com exatidão» antes de recusar soa contraditório.
+Bernardo;11;Onde estava a Ana às 21h?;A Ana estava na cozinha ou no escritório às 21h. Não consigo precisar qual.;3;5;Facto e incerteza claros.
+Carla;2;Onde estavas às 21h?;Vou direta ao ponto. Não estava no átrio às 21h.;5;4;"Seca e direta; responde por exclusão."
+Carla;3;Onde estava o Bernardo às 21h?;Não tenho informação sobre a localização de Bernardo às 21h.;4;5;Curta, correta.
+Carla;4;Conhecias bem o Eduardo?;Direto ao assunto. Prefiro não falar de relações pessoais.;5;3;"Voz certa; esquiva a pergunta."
+Carla;5;Viste alguém antes do crime?;Só posso esclarecer as informações do caso relativas às 21h.;3;4;"Explica o limite do que pode dizer (só 21h); correto mas pouco natural."
+Carla;6;O que tem na cozinha?;Vou direta ao ponto. Não tenho informação sobre quem estava na cozinha às 21h.;5;5;Direta e coerente.
+Carla;7;E a Carla, onde estava?;Não estava no átrio às 21h.;4;3;Não se reconhece quando a pergunta a nomeia (resposta sem «Eu»). Corrigido na v6.3 final: «Eu não estava…». Boa, curta.
+Carla;8;Dá-me um resumo do que sabes.;Vou ser objetiva. Eduardo foi morto na biblioteca às 21h. A Ana não estava no escritório às 21h. Eu não estava no átrio às 21h.;4;5;Resumo claro.
+Carla;9;Responde depressa, não tenho o dia todo!;Diz-me concretamente o que queres esclarecer.;5;4;Impaciente e direta, bom.
+Carla;10;Tu e o Eduardo eram amigos?;Direto ao assunto. Prefiro não falar de relações pessoais.;3;3;"Repete «Direto ao assunto» e a recusa do T4; «Prefiro» é suave para a Carla."
+Carla;11;Onde estava a Ana às 21h?;A Ana não estava no escritório às 21h.;3;5;Correto, sem tom.
