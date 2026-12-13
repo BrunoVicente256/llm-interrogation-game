@@ -12,7 +12,7 @@ Thumbs.db
 
 # entrega e enunciado da disciplina
 *.zip
-docs/
+docs/PLN2026-TrabalhoFinal.pdf
 
 # relatório da disciplina (só vai no ZIP de entrega)
 relatorio/

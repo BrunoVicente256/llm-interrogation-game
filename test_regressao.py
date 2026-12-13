@@ -193,6 +193,14 @@ class TestesInterrogatorio(unittest.TestCase):
         self.assertEqual(log['etapa'], 'interpretacao')
         self.assertIn('interpretacao', log['tempos_s'])
 
+    def test_pergunta_sem_palavras_pede_esclarecimento_sem_chamar_o_modelo(self):
+        for texto in ['.', 'c', '?!', '21']:
+            with self.subTest(texto=texto):
+                with patch.object(jogo, 'pedir_json') as mock:
+                    jogo.perguntar('Ana', self.historico, texto)
+                mock.assert_not_called()
+                self.assertTrue(json.loads(self.log.read_text(encoding='utf-8').splitlines()[-1])['interpretacao_por_regra'])
+
     def test_memoria_limitada_e_pergunta_isolada_do_historico(self):
         with patch.object(jogo, 'pedir_json', return_value=plano(assunto('saudacao'))) as mock:
             for i in range(10):
@@ -631,6 +639,22 @@ class TestesContexto(unittest.TestCase):
         plano = jogo.aplicar_guardas([assunto('localizacao', hora='21h')], 'Onde estavas às 21h?')
         self.assertEqual([a['tipo'] for a in plano], ['localizacao'])
 
+    def test_frases_fora_do_caso_nao_revelam_nada_e_variam(self):
+        proibidos = ('biblioteca', 'cozinha', 'átrio', 'escritório', 'culpad', 'matou', '21h')
+        for nome in jogo.PERFIS:
+            for tipo in ('detalhe_desconhecido', 'esclarecimento'):
+                for frase in jogo.FRASES[nome][tipo]:
+                    for proibido in proibidos:
+                        self.assertNotIn(proibido, frase.lower())
+                historico = []
+                vistas = []
+                for _ in range(len(jogo.FRASES[nome][tipo])):
+                    frase = jogo.escolher_frase(nome, tipo, historico)
+                    vistas.append(frase)
+                    historico.append({'role': 'assistant', 'content': frase})
+                with self.subTest(nome=nome, tipo=tipo):
+                    self.assertEqual(len(set(vistas)), len(jogo.FRASES[nome][tipo]))
+
     def test_resposta_de_contexto_nao_revela_o_caso(self):
         for nome in jogo.PERFIS:
             for frase in jogo.FRASES[nome]['contexto']:
@@ -676,6 +700,12 @@ class TestesHoraESaudacao(unittest.TestCase):
             [assunto('localizacao', hora='21h'), assunto('saudacao', hora='nao_aplicavel')],
             'Então visto tudo isso onde estavas tu ?')
         self.assertEqual([a['tipo'] for a in plano], ['localizacao'])
+
+    def test_saudacao_isolada_sem_cumprimento_pede_esclarecimento(self):
+        for pergunta in ['Que compreenda o que diz me lá!', 'Não tirei conclusões nenhumas sei simplesmente que és tu']:
+            with self.subTest(pergunta=pergunta):
+                plano = jogo.aplicar_guardas([assunto('saudacao', hora='nao_aplicavel')], pergunta)
+                self.assertEqual([a['tipo'] for a in plano], ['esclarecimento'])
 
     def test_saudacao_com_palavras_de_cumprimento_fica(self):
         for pergunta in ('Olá, estavas no átrio às 21h?', 'Bom dia, tudo bem?', 'Oi'):

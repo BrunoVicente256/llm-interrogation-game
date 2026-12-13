@@ -8,7 +8,8 @@ Todos os resultados foram obtidos com o Ollama local, com os modelos `qwen3:8b`,
 avaliacao/
 ├── baterias/                 perguntas anotadas (JSONL)
 ├── resultados/
-│   ├── v6.4/<bateria>/       versão entregue
+│   ├── v6.5/<bateria>/       versão entregue (tabela_final.md)
+│   ├── v6.4/<bateria>/       versão anterior (comparação com a v6.5)
 │   ├── v6.2/<bateria>/       versão em que se mediram os primeiros resultados
 │   ├── v6.1/<bateria>/       versão anterior
 │   └── historico/            versões antigas (v5) e execuções antes da correção do URL
@@ -58,4 +59,4 @@ python avaliacao/simular_sessao.py
 
 ## Avaliação manual (`manual/`)
 
-`avaliacao_manual_sessoes.csv`: 30 respostas da sessão simulada (`sessoes_v63/qwen3_8b.md`), avaliadas de 1 a 5 em personalidade e coerência. **Avaliador: Claude (LLM), revisto pelo autor.** É uma análise qualitativa de 30 itens, não uma medida independente. As notas refletem o texto anterior à correção de três respostas em que a personagem não se reconhecia quando a pergunta a nomeava (linhas 11, 13 e 27).
+`avaliacao_manual_sessoes.csv`: 30 respostas da sessão simulada (`sessoes_v63/qwen3_8b.md`), avaliadas de 1 a 5 em personalidade e coerência. É uma análise qualitativa de 30 itens, não uma medida independente. As notas refletem o texto anterior à correção de três respostas em que a personagem não se reconhecia quando a pergunta a nomeava (linhas 11, 13 e 27).

@@ -12,7 +12,7 @@ from uuid import uuid4
 
 MODELO = "qwen3:8b"
 URL_OLLAMA = "http://127.0.0.1:11434/api/chat"
-VERSAO_SISTEMA = "v6.4-hibrido"
+VERSAO_SISTEMA = "v6.5-hibrido"
 REFORMULAR = True  # False = comportamento da v4 (comparação nas experiências)
 TEMPERATURA_FALA = 0.7
 LIMITE_FALA = 160
@@ -200,7 +200,11 @@ FRASES = {
         "relacao_pessoal": ("Prefiro não entrar em detalhes pessoais.", "Sobre relações pessoais, prefiro manter alguma reserva."),
         "acusacao": ("Peço-te que não tires conclusões precipitadas.", "Prefiro que te concentres nos factos que posso esclarecer."),
         "companhia": ("Prefiro não acrescentar detalhes sobre companhia.",),
-        "detalhe_desconhecido": ("Não tenho informação suficiente para responder a isso.", "Não consigo esclarecer esse detalhe."),
+        "detalhe_desconhecido": ("Não tenho informação suficiente para responder a isso.", "Não consigo esclarecer esse detalhe.",
+                                 "Isso não faz parte do que sei do caso.", "Não sei, e prefiro não especular.",
+                                 "Sobre isso não sei dizer-te nada.", "Não quero adivinhar; isso não sei."),
+        "esclarecimento": ("Podes esclarecer a quem ou a que te referes?", "Não percebi bem. Podes reformular a pergunta?",
+                           "Desculpa, não te percebi. Podes explicar melhor?", "Podes dizer-me melhor o que queres saber?"),
         "estado_emocional": ("Prefiro responder com cuidado.", "Quero ter cuidado com o que digo."),
         "pressao": ("Vou tentar ser clara sobre aquilo que posso esclarecer.",),
         "agradecimento": ("De nada.",),
@@ -214,7 +218,11 @@ FRASES = {
         "relacao_pessoal": ("Prefiro limitar-me aos factos do caso e não abordar relações pessoais.", "Não vou entrar em detalhes sobre relações pessoais."),
         "acusacao": ("Uma acusação exige fundamentos.", "Prefiro que distingamos os factos das suposições."),
         "companhia": ("Não vou acrescentar detalhes sobre quem estava acompanhado.",),
-        "detalhe_desconhecido": ("Não disponho de informação para esclarecer esse ponto.", "Não tenho elementos para responder a esse detalhe."),
+        "detalhe_desconhecido": ("Não disponho de informação para esclarecer esse ponto.", "Não tenho elementos para responder a esse detalhe.",
+                                 "Isso não consta do que sei do caso.", "Sem dados, não vou especular.",
+                                 "Não disponho desse dado.", "Sobre isso, não tenho nada a registar."),
+        "esclarecimento": ("Podes esclarecer a quem ou a que te referes?", "Não compreendi a pergunta. Podes reformulá-la?",
+                           "Preciso que sejas mais concreto.", "Podes precisar o que pretendes saber?"),
         "estado_emocional": ("Prefiro analisar cada pergunta com calma.",),
         "pressao": ("Podemos esclarecer os pontos um de cada vez.",),
         "agradecimento": ("De nada.",),
@@ -228,7 +236,11 @@ FRASES = {
         "relacao_pessoal": ("Prefiro não falar de relações pessoais.", "Não vou entrar em detalhes pessoais."),
         "acusacao": ("Não tires conclusões precipitadas.", "Fica-te pelos factos."),
         "companhia": ("Não vou acrescentar detalhes sobre companhia.",),
-        "detalhe_desconhecido": ("Não tenho informação sobre isso.", "Não consigo esclarecer esse detalhe."),
+        "detalhe_desconhecido": ("Não tenho informação sobre isso.", "Não consigo esclarecer esse detalhe.",
+                                 "Isso eu não sei.", "Aí não te ajudo.",
+                                 "Não faço ideia.", "Isso não faz parte do que sei do caso."),
+        "esclarecimento": ("Podes esclarecer a quem ou a que te referes?", "Não percebi. Diz melhor.",
+                           "Sê mais concreto.", "Pergunta outra vez, mas claro."),
         "estado_emocional": ("Prefiro ser direta.",),
         "pressao": ("Diz-me concretamente o que queres esclarecer.",),
         "agradecimento": ("De nada.",),
@@ -377,6 +389,7 @@ def pedir_json(mensagens, esquema, temperatura, limite):
     dados = {
         "model": MODELO, "messages": mensagens,
         "stream": False, "format": esquema,
+        "keep_alive": "30m",  # mantém o modelo carregado: evita 5-25 s de arranque a frio entre perguntas
         "options": {
             "temperature": temperatura, "num_ctx": TAMANHO_CONTEXTO,
             "num_predict": limite,
@@ -453,11 +466,14 @@ def validar_plano(conteudo):
 
 
 def escolher_frase(nome, tipo, historico):
+    """Escolhe a frase menos usada nas últimas respostas (com empate, a primeira), para variar."""
     opcoes = FRASES[nome][tipo]
-    ultima = next(
-        (m["content"] for m in reversed(historico) if m.get("role") == "assistant"), ""
-    )
-    return next((frase for frase in opcoes if frase not in ultima), opcoes[0])
+    recentes = [m["content"] for m in historico if m.get("role") == "assistant"][-6:]
+
+    def ultimo_uso(frase):
+        return max((i for i, texto in enumerate(recentes) if frase in texto), default=-1)
+
+    return min(opcoes, key=ultimo_uso)
 
 
 def compor_resposta(nome, assuntos, historico):
@@ -533,7 +549,7 @@ def compor_resposta(nome, assuntos, historico):
             else:
                 juntar("De quem estás a perguntar o nome?")
         elif tipo == "esclarecimento":
-            juntar("Podes esclarecer a quem ou a que te referes?")
+            juntar(escolher_frase(nome, tipo, historico))
         else:
             # Um cumprimento que acompanha outras perguntas fica curto («Olá.»).
             frase = "Olá." if tipo == "saudacao" and len(assuntos) > 1 else escolher_frase(nome, tipo, historico)
@@ -781,17 +797,21 @@ PADRAO_SAUDACAO = re.compile(
     r"\b(ola|oi|ei|boas|bom dia|boa tarde|boa noite|tudo bem|como estas|como esta|como vai|como te sentes"
     r"|hey|hello|hi|saudacoes|cumpriment\w*|bem[- ]vind\w*|prazer)\b"
 )
+PADRAO_PALAVRA = re.compile(r"[^\W\d_]{2,}")  # pelo menos uma palavra (2+ letras)
 PADRAO_TEMPO = re.compile(
     r"\d|\b(antes|depois|ontem|amanha|noite|manha|tarde|madrugada|horas?|cedo|meia|momento)\b"
 )
 
 
 def filtrar_saudacao(assuntos, pergunta):
-    """Sem palavras de cumprimento não há saudação; só retira o que vem a mais."""
+    """Sem palavras de cumprimento não há saudação.
+
+    Se havia outros assuntos, retira só a saudação. Se era o único, o modelo percebeu mal a
+    pergunta («Que compreenda o que diz me lá!» → saudação) e pede-se esclarecimento em vez de «Olá.»."""
     if PADRAO_SAUDACAO.search(normalizar(pergunta)):
         return assuntos
     filtrados = [a for a in assuntos if a["tipo"] != "saudacao"]
-    return filtrados or assuntos
+    return filtrados or [{"tipo": "esclarecimento", "pessoa": "indefinida", "hora": "nao_aplicavel"}]
 
 
 def corrigir_hora_outra(assuntos, pergunta):
@@ -966,7 +986,7 @@ MODO_MOLDURA = "catalogo"  # "catalogo": o modelo escolhe frases escritas; "livr
 # Frases de tom escritas à mão: sem factos, nomes, horas nem afirmações sobre o caso.
 MOLDURAS = {
     "Ana": {
-        "abertura": ["Deixa-me pensar com cuidado.", "Vou ser o mais clara possível.",
+        "abertura": ["Deixa-me pensar com cuidado.", "Vou ser a mais clara possível.",
                      "Com alguma reserva, respondo.", "Tento ser rigorosa naquilo que digo.",
                      "Respondo com calma.", "Sem querer complicar.",
                      "Deixa-me pensar um segundo.", "Digo-o com cuidado.",
@@ -1171,6 +1191,10 @@ def perguntar(nome, historico, pergunta, *, partida_id=None, numero_interacao=No
         referencia = obter_referencia(historico)
         registo["referencia_anterior"] = referencia
         plano_regra = resolver_elipse(pergunta_modelo, referencia)
+        if not plano_regra and not PADRAO_PALAVRA.search(pergunta_modelo):
+            # «.», «c», «21»: sem palavras não há pergunta, e o modelo tenderia a inventar uma.
+            plano_regra = {"tipo": "esclarecimento", "pessoa": "indefinida", "hora": "nao_aplicavel",
+                           "divisao": "nenhuma"}
         if plano_regra:
             conteudo = {"assuntos": [plano_regra]}
             registo["interpretacao_por_regra"] = True

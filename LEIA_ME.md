@@ -52,7 +52,7 @@ python -m unittest test_regressao -v
 | `jogo.py` | Lógica: perfis, catálogo de factos, plano, guardas, composição, molduras, registo |
 | `servidor.py` | Servidor Flask (API do jogo) |
 | `templates/`, `static/` | Interface web (HTML, CSS, JavaScript) |
-| `test_regressao.py` | 84 testes automáticos |
+| `test_regressao.py` | 87 testes automáticos |
 | `avaliacao/` | Baterias de perguntas anotadas, scripts de avaliação e resultados (ver `avaliacao/LEIA_ME.md`) |
 | `arquivo/` | `v1_respostas_livres.py` (primeira versão, LLM a escrever respostas livres) e `jogo_v6_2.py` (versão avaliada) |
 | `docs/` | Enunciado do trabalho |
@@ -68,4 +68,4 @@ python avaliacao/correr_tudo.py
 
 ## Notas
 
-- Versão do sistema: `v6.4-hibrido` (versão final). Todas as métricas do relatório foram medidas nesta versão (`avaliacao/resultados/v6.4/`, tabela em `tabela_final.md`). As versões anteriores ficam em `avaliacao/resultados/` para comparação. A v6.3 e a v6.4 foram motivadas por testes de jogo manuais; o registo do jogo completo está em `avaliacao/sessao_real_jogo.jsonl`.
+- Versão do sistema: `v6.5-hibrido` (versão final). Todas as métricas do relatório foram medidas nesta versão (`avaliacao/resultados/v6.5/`, tabela em `tabela_final.md`). As versões anteriores ficam em `avaliacao/resultados/` para comparação. A v6.3 e a v6.4 foram motivadas por um teste de jogo manual (`avaliacao/sessao_real_jogo.jsonl`) e a v6.5 por uma sessão de robustez com perguntas fora do caso (`avaliacao/sessao_robustez_04dez.jsonl`).

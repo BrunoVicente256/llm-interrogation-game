@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Se usares este trabalho, cita-o com os dados abaixo."
+title: "O Crime na Casa das Camélias: um simulador de interrogatório híbrido com um modelo de linguagem local"
+abstract: >-
+  Jogo de dedução em que o jogador interroga três suspeitos em linguagem
+  natural. Um modelo de linguagem local (Qwen3 8B, via Ollama) classifica as
+  perguntas num plano JSON restrito por esquema; o Python valida o plano,
+  corrige-o com guardas determinísticas e compõe as respostas a partir de um
+  catálogo autorizado, pelo que o modelo nunca escreve factos. Trabalho final
+  da unidade curricular Processamento de Linguagem Natural (Universidade da
+  Beira Interior).
+type: software
+authors:
+  - given-names: Bruno
+    family-names: Vicente
+    affiliation: Universidade da Beira Interior
+repository-code: "https://github.com/BrunoVicente256/llm-interrogation-game"
+license: MIT
+version: 6.5.0
+date-released: "2026-12-13"
+keywords:
+  - natural language processing
+  - large language models
+  - structured output
+  - dialogue systems
+  - ollama
+  - qwen3
+  - game
